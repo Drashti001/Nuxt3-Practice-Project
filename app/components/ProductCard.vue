@@ -1,13 +1,14 @@
 <template>
-  <div class="card h-100 shadow-sm">
+  <div class="card h-100 shadow-sm border-0">
     <img
       :src="product.image"
       class="card-img-top p-3"
-      style="height: 200px; object-fit: contain"
+      style="height: 250px; object-fit: contain"
+      alt="product"
     />
     <div class="card-body text-center">
-      <h5 class="card-title">{{ product.title }}</h5>
-      <p class="text-muted">${{ product.price }}</p>
+      <h6 class="card-title text-dark">{{ product.title }}</h6>
+      <p class="text-success fw-bold">${{ product.price }}</p>
       <NuxtLink :to="`/products/${product.id}`" class="btn btn-primary btn-sm">
         View Details
       </NuxtLink>
@@ -15,6 +16,6 @@
   </div>
 </template>
 
-<script setup>
-defineProps(["product"]);
+<script setup lang="ts">
+defineProps<{ product: any }>();
 </script>
